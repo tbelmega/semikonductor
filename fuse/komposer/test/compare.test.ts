@@ -46,7 +46,7 @@ function strictDifferences(a: StepView, b: StepView): string[] {
         : v,
     );
   const normal = (value: unknown) => (typeof value === "string" ? value.trimEnd() : value);
-  const fields = ["id", "title", "phase", "mode", "description", "instruction", "condition", "consumes", "guides", "artifacts", "gates"] as const;
+  const fields = ["id", "title", "phase", "emphasis", "mode", "description", "instruction", "condition", "consumes", "guides", "artifacts", "gates"] as const;
   return fields.filter((f) => canonical(normal(a[f])) !== canonical(normal(b[f])));
 }
 

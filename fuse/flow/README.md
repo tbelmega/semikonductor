@@ -66,7 +66,9 @@ the command for the decision only after the owner has made it.
 
 A workflow is YAML with `version: 1`, a `name`, an optional `description`, and one or more ordered
 `steps`. Every step has a unique `id` and an `instruction`. `title`, `description` and `phase` are
-optional information for readers and the viewer.
+optional information for readers and the viewer. `emphasis` makes a step stand out on the viewer's
+diagram: `bar` draws a coloured bar along the card's left edge, `tint` a light coloured background,
+`hatch` a faint diagonal hatching and `frame` a second outline. The engine ignores it.
 
 A step may carry `mode: attended` or `mode: unattended`; a step without it is attended. An attended
 step tells the agent to ask the owner often and the owner to stay with the session. An unattended

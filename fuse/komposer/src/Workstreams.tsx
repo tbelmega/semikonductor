@@ -592,13 +592,13 @@ function WorkstreamDiagram({
                 </div>
                 {step.condition && (
                   <div className="step-condition" data-tip={`${step.condition.kind}: ${step.condition.text}`}>
-                    <span className="step-condition-label">only if</span>
                     <span
                       className="step-condition-kind"
                       style={{ background: GATE_STYLE[step.condition.kind].bg, color: GATE_STYLE[step.condition.kind].fg }}
                     >
                       <GateKindLabel kind={step.condition.kind} className="" />
                     </span>
+                    <span className="step-condition-label">only if:</span>
                     <span className="step-condition-text">{step.condition.text || "…"}</span>
                   </div>
                 )}

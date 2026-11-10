@@ -231,6 +231,7 @@ export function pairOutputs(x: ArtifactView[], y: ArtifactView[]): OutputPairs {
 export interface StepDiff {
   title: boolean;
   phase: boolean;
+  emphasis: boolean;
   mode: boolean;
   description: boolean;
   condition: boolean;
@@ -260,6 +261,7 @@ export function stepDiff(x: StepView, y: StepView, files?: CompareFiles): StepDi
   return {
     title: (x.title ?? "") !== (y.title ?? ""),
     phase: (x.phase ?? "") !== (y.phase ?? ""),
+    emphasis: (x.emphasis ?? "") !== (y.emphasis ?? ""),
     // A step without a mode runs attended. A mode is not trimmed:
     // whitespace makes it invalid.
     mode: (x.mode ?? "attended") !== (y.mode ?? "attended"),
@@ -285,6 +287,7 @@ export function hasDifferences(d: StepDiff): boolean {
   return (
     d.title ||
     d.phase ||
+    d.emphasis ||
     d.mode ||
     d.description ||
     d.condition ||
@@ -436,7 +439,7 @@ export function differences(x: StepView, y: StepView, step: number, files?: Comp
   const d = stepDiff(x, y, files);
   const out: Difference[] = [];
   const presence = (a: unknown, b: unknown): DiffMark => (b ? (a ? "chg" : "add") : "del");
-  for (const key of ["title", "phase", "mode", "description"] as const) {
+  for (const key of ["title", "phase", "emphasis", "mode", "description"] as const) {
     if (!d[key]) continue;
     const value = y[key];
     // Both steps have a mode, as an absent one means attended: applying
@@ -595,7 +598,7 @@ export function copyStepEdits(source: StepView[], index: number, target: StepVie
   // Literal style keeps the text exactly; folded style would rewrap it and
   // collapse repeated spaces.
   edits.push({ op: "setInstruction", step: to, text: step.instruction ?? "", style: "|" });
-  for (const key of ["title", "phase", "mode", "description"] as const)
+  for (const key of ["title", "phase", "emphasis", "mode", "description"] as const)
     if (step[key] !== undefined) edits.push({ op: "setStepField", step: to, key, value: step[key]! });
   if (step.condition) edits.push({ op: "setCondition", step: to, condition: step.condition });
   if (step.consumes.length) edits.push({ op: "setConsumes", step: to, ids: step.consumes });

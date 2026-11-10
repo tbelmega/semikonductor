@@ -127,6 +127,14 @@
   --sem-sent-back:  oklch(0.55 0.13 60);
   --sem-error:      oklch(0.58 0.19 25);
 
+  /* Step emphasis (a step's `emphasis` key): violet, hue 300, which no
+     semantic tint uses, so an emphasised card never reads as a gate, a run
+     state or a difference. The background is lighter than the semantic
+     tints, so chips on it keep their own colours. Hatch is colourless. */
+  --emph-line:  oklch(0.6 0.14 300);
+  --emph-bg:    oklch(0.975 0.018 300);
+  --emph-hatch: var(--border);
+
   color-scheme: light;
 }
 
@@ -192,6 +200,10 @@
   --sem-route-back: oklch(0.72 0.13 65);
   --sem-sent-back:  oklch(0.78 0.12 65);
   --sem-error:      oklch(0.66 0.17 25);
+
+  --emph-line:  oklch(0.68 0.13 300);
+  --emph-bg:    oklch(0.235 0.035 300);
+  --emph-hatch: var(--border-strong);
 
   color-scheme: dark;
 }

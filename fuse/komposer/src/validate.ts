@@ -7,7 +7,7 @@ import YAML from "yaml";
 import { parseWorkflowText, type WorkflowIssue } from "../../flow/src/parse.ts";
 import { ArtifactSchema } from "../../flow/src/schemas/step.ts";
 
-export type ProblemField = "name" | "steps" | "id" | "mode" | "instr" | "cond" | "consumes" | "guides" | "art" | "gate";
+export type ProblemField = "name" | "steps" | "id" | "emphasis" | "mode" | "instr" | "cond" | "consumes" | "guides" | "art" | "gate";
 export interface Problem {
   stepIndex: number;
   field: ProblemField;
@@ -96,6 +96,7 @@ function translate(issue: WorkflowIssue, doc: Record<string, unknown>): Problem 
     }
     return { stepIndex, field: "id", message: "Id: lower-case letters, digits and hyphens." };
   }
+  if (key === "emphasis") return { stepIndex, field: "emphasis", message: "Emphasis is bar, tint, hatch or frame." };
   if (key === "mode") return { stepIndex, field: "mode", message: "Mode is attended or unattended." };
   if (key === "instruction") return { stepIndex, field: "instr", message: "Instruction is empty." };
   if (key === "condition") {

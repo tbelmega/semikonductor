@@ -38,8 +38,11 @@ import {
 } from "./model/delegation.ts";
 import {
   delegationOf,
+  EMPHASES,
+  emphasisClass,
   gatesInRunOrder,
   INVALID_MODE,
+  isEmphasis,
   modeBadge,
   modeSelectValue,
   stepViews,
@@ -329,7 +332,7 @@ function StepTab({
   const differs = gateOrder.some((g, i) => g.fileIndex !== i);
   const style = instructionStyle(text, selectedIndex);
   const blockInstruction = instructionTakesBlock(text, selectedIndex);
-  const setStep = (key: "id" | "title" | "phase" | "mode" | "description", value: string) =>
+  const setStep = (key: "id" | "title" | "phase" | "emphasis" | "mode" | "description", value: string) =>
     onEdit({ op: "setStepField", step: selectedIndex, key, value: value || null });
   const setCondition = (kind: GateKind, value: string, description?: string) =>
     onEdit({
@@ -351,7 +354,7 @@ function StepTab({
     <div className="inspector-section-stack">
       <StepSectionView
         title="Basics"
-        summary={[step.title ?? step.id, step.phase, step.mode === "unattended" ? "unattended" : undefined].filter(Boolean).join(" · ")}
+        summary={[step.title ?? step.id, step.phase, step.emphasis, step.mode === "unattended" ? "unattended" : undefined].filter(Boolean).join(" · ")}
         {...section("basics")}
       >
         <div className="field-grid">
@@ -412,6 +415,32 @@ function StepTab({
             </span>
           </label>
           {err("mode") && <div className="field-error full-span">{err("mode")}</div>}
+          <label className="field full-span">
+            <FieldLabel label="Emphasis" doc={DOCS.emphasis} />
+            {/* A sample of the style sits beside the select, never on it. An
+                invalid value is shown as written, beside its error. */}
+            <span className="mode-field">
+              <span className={`emphasis-sample${emphasisClass(step.emphasis)}`} aria-hidden="true" />
+              <select
+                className="field-input"
+                value={step.emphasis === undefined ? "" : isEmphasis(step.emphasis) ? step.emphasis : INVALID_MODE}
+                data-tip={EMPHASES.find((e) => e.value === step.emphasis)?.tip}
+                onChange={(e) => e.target.value !== INVALID_MODE && setStep("emphasis", e.target.value)}
+                data-error={!!err("emphasis")}
+              >
+                <option value="">none (default)</option>
+                {EMPHASES.map((e) => (
+                  <option key={e.value} value={e.value}>
+                    {e.label}
+                  </option>
+                ))}
+                {step.emphasis !== undefined && !isEmphasis(step.emphasis) && (
+                  <option value={INVALID_MODE}>{step.emphasis === "" ? '""' : step.emphasis} (invalid)</option>
+                )}
+              </select>
+            </span>
+          </label>
+          {err("emphasis") && <div className="field-error full-span">{err("emphasis")}</div>}
           <label className="field full-span">
             <FieldLabel label="Description" doc={DOCS.description} />
             <input

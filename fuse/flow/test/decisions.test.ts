@@ -39,6 +39,23 @@ describe("the MODE line", () => {
     expect(bad).toContain('steps.1.mode: Invalid option: expected one of "attended"|"unattended"');
   });
 
+  test("validate accepts each emphasis and refuses any other value; the emphasis leaves the step block unchanged", () => {
+    for (const emphasis of ["bar", "tint", "hatch", "frame"])
+      expect(repo.ok("validate", repo.write(`${emphasis}.yml`, MODES.replace("  - id: plain\n", `  - id: plain\n    emphasis: ${emphasis}\n`)))).toContain(
+        "1 workflow valid",
+      );
+    const bad = repo.refused("validate", repo.write("loud.yml", MODES.replace("  - id: plain\n", "  - id: plain\n    emphasis: loud\n")));
+    expect(bad).toContain('steps.0.emphasis: Invalid option: expected one of "bar"|"tint"|"hatch"|"frame"');
+    const marked = new Repo();
+    try {
+      const out = marked.start("feat", MODES.replace("  - id: plain\n", "  - id: plain\n    emphasis: bar\n"));
+      const plain = repo.start("feat", MODES);
+      expect(out.replaceAll(marked.root, "<root>")).toBe(plain.replaceAll(repo.root, "<root>"));
+    } finally {
+      marked.cleanup();
+    }
+  });
+
   test("an unmarked step is attended, and its block is the block of the same step marked attended", () => {
     const unmarked = repo.start("feat", MODES);
     expect(unmarked).toContain(`STEP plain (1 of 4): Do the plain step.\n${modeLine("feat")}\n`);

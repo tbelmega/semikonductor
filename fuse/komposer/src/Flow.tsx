@@ -13,7 +13,7 @@ import { childSlugFor, forEachChip, isPerItem, iteratedArtifact } from "./model/
 import type { HandOff, WorkflowInput } from "../../flow/src/schemas/workflow.ts";
 import type { LibraryEntry } from "./api.ts";
 import { ARTIFACT_DRAG, resolveLibrary } from "./api.ts";
-import { gatesInRunOrder, modeBadge, type ArtifactRole, type ModeGlyph, type StepView, type WorkflowLink } from "./workflowView.ts";
+import { emphasisClass, gatesInRunOrder, modeBadge, type ArtifactRole, type ModeGlyph, type StepView, type WorkflowLink } from "./workflowView.ts";
 import { drawnBuses, layoutEdges } from "./layout.ts";
 import { delegationTip } from "./delegationTip.ts";
 import { WorkflowLinkButton } from "./Links.tsx";
@@ -421,7 +421,7 @@ function StepCard({
   return (
     <div
       data-node={num}
-      className={`step-card${step.condition ? " is-optional" : ""}${selected ? " is-selected" : ""}${hasProblems ? " has-problems" : ""}${onSelect ? "" : " is-static"}`}
+      className={`step-card${emphasisClass(step.emphasis)}${step.condition ? " is-optional" : ""}${selected ? " is-selected" : ""}${hasProblems ? " has-problems" : ""}${onSelect ? "" : " is-static"}`}
       onClick={onSelect}
       onDragOver={(event) => {
         if (!readOnly && event.dataTransfer.types.includes(ARTIFACT_DRAG)) event.preventDefault();
@@ -456,13 +456,13 @@ function StepCard({
         </div>
         {show.conditions && step.condition && (
           <div className="step-condition" data-tip={`${step.condition.kind}: ${step.condition.text}`}>
-            <span className="step-condition-label">only if</span>
             <span
               className="step-condition-kind"
               style={{ background: GATE_STYLE[step.condition.kind].bg, color: GATE_STYLE[step.condition.kind].fg }}
             >
               <GateKindLabel kind={step.condition.kind} className="" />
             </span>
+            <span className="step-condition-label">only if:</span>
             <span className="step-condition-text">{step.condition.text || "…"}</span>
           </div>
         )}

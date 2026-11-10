@@ -594,12 +594,18 @@ function Card({
           <span className={`compare-phase-value compare-guides-value${d?.guides ? " is-chg" : ""}`}>{step.guides.join(", ") || "none"}</span>
         </div>
       )}
+      {(step.emphasis || d?.emphasis) && (
+        <div className="compare-phase">
+          <span className="compare-phase-label">emphasis</span>
+          <span className={`compare-phase-value${d?.emphasis ? " is-chg" : ""}`}>{step.emphasis || "none"}</span>
+        </div>
+      )}
       {step.condition && (
         <div className={`compare-condition${d?.condition ? " is-chg" : ""}`}>
-          <span className="compare-condition-label">only if</span>
           <span className="compare-condition-kind" style={{ background: GATE_STYLE[step.condition.kind].bg, color: GATE_STYLE[step.condition.kind].fg }}>
             <GateKindLabel kind={step.condition.kind} className="" />
           </span>
+          <span className="compare-condition-label">only if:</span>
           <span className="compare-condition-text">{step.condition.text}</span>
         </div>
       )}

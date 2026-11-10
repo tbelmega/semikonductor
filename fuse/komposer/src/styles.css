@@ -479,6 +479,46 @@ select {
   box-shadow: var(--shadow-xs);
   margin-bottom: 14px;
 }
+/* Step emphasis, before the hover, optional, selected and problem rules so
+   those still win: a selected or broken card looks selected or broken. The
+   bar and the frame are drawn as inset shadows, so the card keeps its size;
+   the selected ring is added back to them below. The Emphasis field's sample
+   takes the same classes. */
+.step-card.emph-bar,
+.emphasis-sample.emph-bar {
+  box-shadow: var(--shadow-xs), inset 3px 0 0 var(--emph-line);
+}
+.step-card.emph-tint,
+.emphasis-sample.emph-tint {
+  background: var(--emph-bg);
+  color: var(--text-body);
+  border-color: color-mix(in srgb, var(--emph-line) 40%, var(--border));
+}
+.step-card.emph-hatch,
+.emphasis-sample.emph-hatch {
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(135deg, transparent 0 7px, var(--emph-hatch) 7px 8px);
+  color: var(--text-body);
+}
+.step-card.emph-frame,
+.emphasis-sample.emph-frame {
+  box-shadow: var(--shadow-xs), inset 0 0 0 2px var(--surface), inset 0 0 0 3px var(--border-strong);
+}
+.step-card.emph-bar.is-selected {
+  box-shadow: 0 0 0 3px var(--ring), inset 3px 0 0 var(--emph-line);
+}
+.step-card.emph-frame.is-selected {
+  box-shadow: 0 0 0 3px var(--ring), inset 0 0 0 2px var(--surface), inset 0 0 0 3px var(--border-strong);
+}
+.emphasis-sample {
+  flex: none;
+  width: 30px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-body);
+}
 .step-card:hover {
   border-color: var(--text-faint);
 }

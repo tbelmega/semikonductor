@@ -50,6 +50,19 @@ export const DOCS: Record<string, FieldDoc> = {
   title: doc("title", false, stepShape.title),
   description: doc("description", false, stepShape.description),
   phase: doc("phase", false, stepShape.phase),
+  // Komposer's own words: the schema's description is written for the
+  // engine's reader; the terms say what each style looks like.
+  emphasis: {
+    yamlKey: "emphasis",
+    required: false,
+    description: "Makes the step stand out on the diagram. The meaning is yours: keep one style per kind of step, on few steps.",
+    terms: [
+      { term: "bar", text: "A coloured bar along the left edge." },
+      { term: "tint", text: "A light coloured background." },
+      { term: "hatch", text: "A faint diagonal hatching, without colour." },
+      { term: "frame", text: "A second outline around the card." },
+    ],
+  },
   // The Autonomy Mode field says what the owner can expect, in Komposer's
   // own words: the schema's description, with its engine effect, is written
   // for the engine and is too long for this tooltip.

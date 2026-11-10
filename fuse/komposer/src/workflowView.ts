@@ -82,6 +82,7 @@ export interface RawStepGuess {
   id: string;
   title?: string;
   phase?: string;
+  emphasis?: string;
   // Any value as written, so an invalid one can be shown and corrected.
   mode?: unknown;
   description?: string;
@@ -144,6 +145,7 @@ export function guessRawWorkflow(text: string): RawWorkflowGuess {
         id: typeof s.id === "string" ? s.id : "",
         title: typeof s.title === "string" ? s.title : undefined,
         phase: typeof s.phase === "string" ? s.phase : undefined,
+        ...(typeof s.emphasis === "string" ? { emphasis: s.emphasis } : {}),
         ...("mode" in s ? { mode: s.mode } : {}),
         description: typeof s.description === "string" ? s.description : undefined,
         instruction: typeof s.instruction === "string" ? s.instruction : undefined,
@@ -271,6 +273,8 @@ export interface StepView {
   id: string;
   title?: string;
   phase?: string;
+  // The emphasis as written; only a value the schema allows draws a style.
+  emphasis?: string;
   // The mode as written: absent means attended. A value that is not a string
   // is shown as YAML would print it.
   mode?: string;
@@ -290,6 +294,7 @@ export function stepViewsFromWorkflow(w: Workflow): StepView[] {
     id: s.id,
     title: s.title,
     phase: s.phase,
+    ...(s.emphasis ? { emphasis: s.emphasis } : {}),
     ...(s.mode ? { mode: s.mode } : {}),
     description: s.description,
     instruction: s.instruction,
@@ -400,6 +405,7 @@ export function stepViewsFromRaw(w: RawWorkflowGuess): StepView[] {
       id: s.id,
       title: s.title,
       phase: s.phase,
+      ...(s.emphasis !== undefined ? { emphasis: s.emphasis } : {}),
       ...("mode" in s ? { mode: shownMode(s.mode) } : {}),
       description: s.description,
       instruction: s.instruction,
@@ -488,6 +494,20 @@ const GATE_ORDER: Record<Gate["kind"], number> = { workflow: -1, check: 0, scrip
 // A loop gate decides whether the loop goes round again, so the engine runs
 // it after the step's other gates, before any owner action.
 const rank = (gate: Gate) => (gate.repeat_from !== undefined && gate.kind !== "owner-action" ? 1.5 : GATE_ORDER[gate.kind]);
+
+// The emphasis styles a step card can take, in the Emphasis select's order,
+// with the select's words. The meaning of each is the author's.
+export const EMPHASES = [
+  { value: "bar", label: "bar", tip: "A coloured bar along the left edge" },
+  { value: "tint", label: "tint", tip: "A light coloured background" },
+  { value: "hatch", label: "hatch", tip: "A faint diagonal hatching" },
+  { value: "frame", label: "frame", tip: "A second outline around the card" },
+] as const;
+export type Emphasis = (typeof EMPHASES)[number]["value"];
+export const isEmphasis = (v: string | undefined): v is Emphasis => EMPHASES.some((e) => e.value === v);
+// The class a step card takes for its emphasis: none for no emphasis or an
+// invalid one, which shows only as the field's error.
+export const emphasisClass = (v: string | undefined) => (isEmphasis(v) ? ` emph-${v}` : "");
 
 // The Mode select's value. No mode and an explicit "attended" both select
 // the attended default; any other value, the empty string included, selects

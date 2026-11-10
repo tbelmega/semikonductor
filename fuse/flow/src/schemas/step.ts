@@ -70,6 +70,14 @@ export const StepSchema = z
     phase: z.string().optional().meta({
       description: "A label that groups steps, such as Inception or Construction. Engine effect: none; shown by the viewer.",
     }),
+    emphasis: z.enum(["bar", "tint", "hatch", "frame"]).optional().meta({
+      description:
+        "Makes the step stand out on the viewer's diagram. bar: a coloured bar along the card's left edge. " +
+        "tint: a light coloured background. hatch: a faint diagonal hatching. frame: a second outline around " +
+        "the card. The meaning is the author's; use one value per kind of step and few emphasised steps. " +
+        "Engine effect: none; shown by the viewer.",
+      examples: ["bar"],
+    }),
     mode: z.enum(["attended", "unattended"]).optional().meta({
       description:
         "How the step runs; a step without it is attended. Engine effect: the step block carries a MODE line. " +

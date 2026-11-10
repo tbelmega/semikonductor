@@ -283,6 +283,11 @@ script installs plain skills and an always-on instruction block that every suppo
     inspector switches a gate between one child and one per item of a folder, edits its inputs, and
     sets what lets the step complete and how failed items are re-run. Compare keeps these settings
     and shows them, and a for-each run shows as waiting until every child of the pass is complete.
+  - A step's `emphasis` makes its card stand out on the diagram: `bar` (a violet bar along the left
+    edge), `tint` (a light violet background), `hatch` (a faint colourless hatching) or `frame` (a
+    second outline). Violet is a hue no gate, run state or difference uses. The step inspector sets
+    it with a sample beside the select, and Compare shows, applies and copies it. fuse-flow
+    validates the value and otherwise ignores it.
 - **Skills:**
   - `fuse-workstream`: finds a workstream to resume, recommends a workflow for new work, starts it
     once the user agrees, and runs it, keeping fuse-flow's commands out of what the owner reads.
