@@ -44,6 +44,21 @@ You get this by installing one package. No servers to run and no infrastructure 
 
 Building custom skills and reusable prompts is a great start to address your recurring needs during software development. Once you find yourself invoking the same three or more skills in sequence, or once your prompt describes multiple phases of work the agent should do, consider fusing it into a workflow. A fuse workflow ensures that the agent follows the intended sequence every time, lets you add verification gates to the phases and gives you a visual model of the steps you are encoding.
 
+### Design principles
+
+Fuse-Konductor is built around these principles, in priority order:
+
+1. **Human attention is the bottleneck.** Define the work together with the owner, let the agent do it unattended, then hand back what needs their judgment.
+2. **Agents check their own work.** Every artifact comes with a way to verify it before it counts as done.
+3. **Leave a written trail.** Agents keep specs, plans, logs and reviews in files where the next session will find them, not in one session's context.
+4. **Mechanical over probabilistic.** A task an agent repeats becomes a tested tool instead of prose instructions.
+5. **Sensible defaults, open to customization.** The pre-packaged workflows work out of the box, and every part of them can be changed.
+6. **Evolve with the frontier.** Follow what current agents can do, and drop what they no longer need, without letting the tuning crowd out the work.
+7. **Keep an eye on cost.** Model, reasoning effort, subagents and caching drive the bill, and what is cost-efficient keeps changing.
+8. **Turn repeated instructions into steering and skills.** A correction or prompt you keep typing becomes a rule or a skill, and what models outgrow gets deleted.
+
+See [docs/design-principles.md](docs/design-principles.md) for what each one means.
+
 ## Quick Start
 
 ### The easy way: let the tutorial guide you

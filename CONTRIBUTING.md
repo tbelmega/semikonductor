@@ -28,6 +28,7 @@ Contributions via pull requests are much appreciated. Before sending us a pull r
 1. You are working against the latest source on the _main_ branch.
 2. You check existing open, and recently merged, pull requests to make sure someone else hasn't addressed the problem already.
 3. You open an issue to discuss any significant work — we would hate for your time to be wasted.
+4. Your change fits the project's [design principles](docs/design-principles.md), or your pull request explains why it departs from them.
 
 To send us a pull request, please:
 
