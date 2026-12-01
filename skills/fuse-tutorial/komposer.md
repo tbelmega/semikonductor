@@ -73,15 +73,15 @@ what they see when something matters. Celebrate briefly, never at length. The st
 2. Click the step card. In the Step tab on the right, set **Title** to `Draft` and **ID** to
    `draft`. Leave the instruction empty for now.
 3. Open the **Library** tab. It lists the artifact library: kinds of documents, each with a guide
-   (G), a template (T) and a review guide (R). Find `design-spec` and click its **+** button to add
-   it to the step. Back in the Step tab, the instruction is now filled in from the library's
-   description of `design-spec`, and the problem is gone. Explain that the output's guide tells the
+   (G) and some with a template (T) or a review guide (R); a dimmed letter is a file the entry does
+   not have. Find `feature-spec` and click its **+** button to add it to the step. Back in the Step tab, the instruction is now filled in from the library's
+   description of `feature-spec`, and the problem is gone. Explain that the output's guide tells the
    agent how to write that kind of document.
 4. In the Step tab, under **Gates**, click **+ owner-action** and type `approve the spec`. This
    step now waits for the user's approval.
 5. Click **+ Append step** below the diagram. Set its **ID** to `implement` and its instruction to
    `Implement the approved spec, with tests.`
-6. Under **Consumes**, click `design-spec`, so this step reads the spec. An arrow appears in the
+6. Under **Consumes**, click `feature-spec`, so this step reads the spec. An arrow appears in the
    diagram.
 7. Under **Outputs**, type `code` and click **Add**. Komposer suggests the path `.`, the whole
    repository. Change its mode from `produces` to `updates`: the step changes the repository's

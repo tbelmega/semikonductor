@@ -11,8 +11,6 @@
 #   workstream (k-sop-verify) can read the success criteria. Started after a k-sop-context-gathering
 #   workstream, the plan takes its analysis documents as inputs.
 # - The plan's Verification phase names the k-sop-verify workflow instead of the verify SOP.
-# - The plan's artifact id is work-plan, not the library's implementation-plan, whose guide and
-#   template describe a different plan.
 # - The task format rules about marking tasks complete apply when the plan is executed, which is
 #   outside this workflow; the plan states them for whoever executes it.
 version: 1

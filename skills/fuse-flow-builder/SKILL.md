@@ -107,7 +107,7 @@ Reach for them in this order, and stop as soon as the workflow does what it is f
      repository do not overwrite each other's files. `{date}` is the local date the workstream
      started, so documents sort by when the work began.
    - The identifier is also the key into the artifact library. Name the kind of document, such as
-     `design-spec`, not the step. Check the library before inventing an identifier, and never reuse
+     `feature-spec`, not the step. Check the library before inventing an identifier, and never reuse
      an existing identifier for a document with a different purpose, because its guide would
      apply.
 4. **`consumes`.** Artifact identifiers from earlier steps that this step reads. The step block

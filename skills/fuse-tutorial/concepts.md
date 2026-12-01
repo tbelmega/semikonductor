@@ -56,7 +56,7 @@ Menu: a file a step produces, may produce or updates, and later steps read.
   or folder the step changes, usually `code` at path `.`; the agent reports what it changed.
   `consumes` lists ids from earlier steps that this step reads. Put `{slug}` in a path so two
   workstreams in one repository do not overwrite each other's files.
-- Deep: the id is also the key into the library, so name the kind of document (`design-spec`), not
+- Deep: the id is also the key into the library, so name the kind of document (`feature-spec`), not
   the step, and never reuse an id for a different kind of document. `fuse-flow validate` catches a
   `consumes` id that no earlier step produces. The project's policy can move an artifact's path.
 - In Komposer: the chips on a card; Outputs and Consumes in the Step tab; arrows in the diagram.

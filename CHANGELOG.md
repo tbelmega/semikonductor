@@ -375,9 +375,7 @@ script installs plain skills and an always-on instruction block that every suppo
 - The `about-konductor` skill and SOP, whose onboarding the `fuse-tutorial` skill now covers.
 - The `task-decomposition` and `user-story-writing` skills. Their instructions are now the
   `feature-split` and `user-stories` guides in the artifact library.
-- The `plan-review` skill. No workflow reviews an implementation plan with an agent, and the
-  `implementation-plan` guide's self-review covers its core checks: spec coverage, ambiguous steps
-  and consistency between tasks.
+- The `plan-review` skill. No workflow reviews an implementation plan with an agent.
 - The `design-doc-guidelines`, `design-evaluation` and `design-quality-check` skills. The first is
   now the `design` guide in the artifact library; the other two together are its review guide,
   one part for writing quality and one for production readiness.
